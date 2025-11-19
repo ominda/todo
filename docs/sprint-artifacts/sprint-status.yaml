@@ -1,0 +1,124 @@
+# generated: 2025-11-16
+# project: ToDo
+# project_key: todo
+# tracking_system: file-system
+# story_location: docs/sprint-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic exists in epic file but not contexted
+#   - contexted: Epic tech context created (required before drafting stories)
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - drafted: Story file created in stories folder
+#   - ready-for-dev: Draft approved and story context created
+#   - in-progress: Developer actively working on implementation
+#   - review: Under SM review (via code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - completed: Retrospective has been done
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epics should be 'contexted' before stories can be 'drafted'
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically drafts next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', SM reviews, then Dev moves to 'done'
+
+generated: 2025-11-16
+project: ToDo
+project_key: todo
+tracking_system: file-system
+story_location: docs/sprint-artifacts
+
+development_status:
+  # Epic 1: Foundation & Infrastructure
+  epic-1: contexted
+  1-1-project-setup-and-repository-structure: done
+  1-2-docker-containerization-setup: done
+  1-3-database-setup-and-configuration: done
+  1-4-kubernetes-deployment-manifests: done
+  1-5-service-discovery-and-configuration-management: done
+  epic-1-retrospective: optional
+
+  # Epic 2: User Management & Authentication
+  epic-2: contexted
+  2-1-user-account-creation-api: done
+  2-2-user-login-and-session-management: done
+  2-3-user-logout-functionality: done
+  2-4-user-profile-management-api: done
+  2-5-user-isolation-and-authorization: done
+  2-6-persistent-authentication-state: done
+  epic-2-retrospective: optional
+
+  # Epic 3: Task Management Core
+  epic-3: contexted
+  3-1-task-creation-api: done
+  3-2-task-list-retrieval-api: done
+  3-3-task-detail-retrieval-api: done
+  3-4-task-update-api: done
+  3-5-task-deletion-api: done
+  3-6-task-status-management: done
+  3-7-task-priority-and-due-date-management: done
+  3-8-task-tags-management: done
+  3-9-task-history-and-audit-trail-storage: done
+  3-10-task-history-retrieval-api: done
+  epic-3-retrospective: optional
+
+  # Epic 4: Project & Category Organization
+  epic-4: contexted
+  4-1-project-creation-api: done
+  4-2-project-list-retrieval-api: done
+  4-3-project-detail-retrieval-api: done
+  4-4-project-update-api: done
+  4-5-project-deletion-api: done
+  4-6-task-project-association-api: done
+  4-7-task-filtering-by-project-api: done
+  4-8-project-tasks-list-api: done
+  4-9-task-project-relationship-maintenance: done
+  epic-4-retrospective: optional
+
+  # Epic 5: Progress Tracking & Visibility
+  epic-5: contexted
+  5-1-task-status-distribution-api: done
+  5-2-progress-metrics-calculation-api: done
+  5-3-task-history-visibility: done
+  epic-5-retrospective: optional
+
+  # Epic 6: User Interface & Navigation
+  epic-6: contexted
+  6-1-frontend-application-setup: done
+  6-2-dashboard-view: done
+  6-3-navigation-system: done
+  6-4-project-sidebar: done
+  6-5-task-list-view-with-status-indicators: done
+  6-6-task-detail-view: done
+  6-7-visual-status-indicators: done
+  6-8-responsive-layout: done
+  6-9-keyboard-navigation-support: done
+  6-10-visual-feedback-for-user-actions: done
+  epic-6-retrospective: optional
+
+  # Epic 7: API Integration & Service Communication
+  epic-7: contexted
+  7-1-task-service-restful-api: done
+  7-2-user-service-restful-api: done
+  7-3-project-service-restful-api: done
+  7-4-api-documentation-openapi-swagger: done
+  7-5-frontend-backend-api-integration: done
+  7-6-service-to-service-communication: done
+  7-7-data-consistency-across-services: done
+  epic-7-retrospective: optional
+
+  # Epic 8: Error Handling & Security
+  epic-8: contexted
+  8-1-input-validation-and-error-messages: done
+  8-2-graceful-error-handling: done
+  8-3-unauthorized-access-prevention: done
+  8-4-authentication-validation: done
+  epic-8-retrospective: optional
+

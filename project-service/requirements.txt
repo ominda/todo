@@ -1,0 +1,6 @@
+fastapi==0.115.0
+python-jose==3.3.0
+pytest==7.4.0
+
+# Note: production requirements (SQLAlchemy, Alembic, asyncpg, etc.) are omitted here
+# to keep the dev test environment minimal. Add them when wiring DB persistence.

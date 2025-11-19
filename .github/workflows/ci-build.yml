@@ -1,0 +1,82 @@
+name: CI - Build & Smoke
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Python syntax check & dependency install (per-service)
+        run: |
+          set -e
+          for svc in user-service task-service project-service; do
+            echo "\n==> Processing $svc"
+            if [ -f "$svc/requirements.txt" ]; then
+              python -m venv $svc/.venv
+              . $svc/.venv/bin/activate
+              pip install --upgrade pip
+              pip install -r $svc/requirements.txt
+              echo "Running syntax check for $svc"
+              python -m compileall $svc
+              echo "Running pytest for $svc"
+              if [ -d "$svc/tests" ]; then
+                . $svc/.venv/bin/activate
+                pytest -q $svc/tests || (echo "Tests failed in $svc" && exit 1)
+              fi
+              deactivate
+            else
+              echo "No requirements.txt for $svc, skipping pip install"
+            fi
+          done
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build backend Docker images (no push)
+        run: |
+          set -e
+          docker build -t todo-user-service:ci -f user-service/Dockerfile user-service
+          docker build -t todo-task-service:ci -f task-service/Dockerfile task-service
+          docker build -t todo-project-service:ci -f project-service/Dockerfile project-service
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Frontend: install & build
+        working-directory: ./frontend
+        run: |
+          set -e
+          if [ -f package-lock.json ] || [ -f package.json ]; then
+            npm ci --silent || npm install --silent
+            npm run build --silent
+          else
+            echo "No package.json found in frontend/, skipping frontend build"
+          fi
+
+      - name: Optional: Build frontend Docker image if Dockerfile exists
+        if: always()
+        run: |
+          set -e
+          if [ -f frontend/Dockerfile ]; then
+            docker build -t todo-frontend:ci -f frontend/Dockerfile frontend
+          else
+            echo "frontend/Dockerfile not found, skipping"
+          fi
+
+      - name: Complete
+        run: echo "CI build & smoke tests finished"

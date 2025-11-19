@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Git
+.git
+
+# IDEs
+.vscode/
+.idea/
+
+# Misc
+*.log
